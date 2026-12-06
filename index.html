@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>e-Arsip / e-SURAT UMKM v2.0 — Sistem Persuratan &amp; Arsip Pengadaan</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed": "#6ffbbe",
+            "tertiary-container": "#004a31",
+            "outline": "#8f909d",
+            "inverse-surface": "#dde2f8",
+            "surface-bright": "#33394a",
+            "secondary": "#9be5ff",
+            "on-primary-container": "#90a8ff",
+            "on-secondary-fixed-variant": "#004e60",
+            "on-tertiary-container": "#27c38a",
+            "on-secondary-container": "#005468",
+            "surface-container-high": "#242a3a",
+            "surface": "#0d1322",
+            "on-primary": "#05297a",
+            "surface-dim": "#0d1322",
+            "on-primary-fixed-variant": "#264191",
+            "on-surface": "#dde2f8",
+            "on-tertiary": "#003824",
+            "primary": "#b6c4ff",
+            "surface-container-lowest": "#080e1d",
+            "outline-variant": "#444651",
+            "surface-tint": "#b6c4ff",
+            "background": "#0d1322",
+            "secondary-fixed-dim": "#45d6ff",
+            "inverse-primary": "#4059aa",
+            "surface-container-highest": "#2f3445",
+            "on-error-container": "#ffdad6",
+            "on-primary-fixed": "#00164e",
+            "error-container": "#93000a",
+            "surface-container": "#191f2f",
+            "on-secondary": "#003543",
+            "on-background": "#dde2f8",
+            "on-secondary-fixed": "#001f28",
+            "inverse-on-surface": "#2a3040",
+            "primary-fixed-dim": "#b6c4ff",
+            "on-tertiary-fixed-variant": "#005236",
+            "error": "#ffb4ab",
+            "on-error": "#690005",
+            "surface-variant": "#2f3445",
+            "on-tertiary-fixed": "#002113",
+            "tertiary-fixed-dim": "#4edea3",
+            "surface-container-low": "#151b2b",
+            "on-surface-variant": "#c5c5d3",
+            "primary-fixed": "#dce1ff",
+            "primary-container": "#1e3a8a",
+            "secondary-container": "#04cffb",
+            "tertiary": "#4edea3",
+            "secondary-fixed": "#b5ebff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "gutter": "1.25rem"
+          },
+          "fontFamily": {
+            "label-lg": ["Inter"],
+            "headline-lg": ["Poppins"],
+            "label-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Poppins"],
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Poppins"],
+            "title-md": ["Poppins"],
+            "headline-md": ["Poppins"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .glass-card {
+      background: rgba(21, 27, 43, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(155, 229, 255, 0.22);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(4, 207, 251, 0.55);
+      box-shadow: 0 0 24px rgba(4, 207, 251, 0.14);
+    }
+    .nebula-glow {
+      background: radial-gradient(circle at 75% 25%, rgba(4, 207, 251, 0.16) 0%, rgba(30, 58, 138, 0.22) 38%, rgba(13, 19, 34, 0) 72%),
+                  radial-gradient(circle at 18% 65%, rgba(182, 196, 255, 0.12) 0%, rgba(13, 19, 34, 0) 55%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-secondary-container selection:text-on-secondary overflow-x-hidden">
+<!-- 1) Fixed Translucent Top Navbar -->
+<header class="fixed top-0 inset-x-0 z-50 bg-surface-container-low/80 backdrop-blur-xl shadow-lg shadow-surface-container-lowest/40">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+<!-- Brand Logo -->
+<a class="flex items-center gap-3 group shrink-0" href="#">
+<div class="relative w-10 h-10 flex items-center justify-center rounded-xl bg-primary-container/60 border border-secondary/30 shadow-md shadow-secondary-container/10 group-hover:border-secondary-container transition-colors">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">hexagon</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface leading-none">e-Arsip</span>
+<span class="font-label-sm text-label-sm text-secondary tracking-wider mt-0.5">SISTEM PERSURATAN UMKM</span>
+</div>
+</a>
+<!-- Center Nav Links -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-secondary transition-colors" href="#fitur">Fitur</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-secondary transition-colors" href="#modul">Modul</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-secondary transition-colors" href="#keunggulan">Keunggulan</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-secondary transition-colors" href="#panduan">Panduan</a>
+</nav>
+<!-- Right CTA Button -->
+<div class="flex items-center gap-3">
+<a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-secondary-container text-on-secondary font-label-lg text-label-lg font-bold shadow-lg shadow-secondary-container/25 hover:bg-secondary transition-all active:scale-95" href="login.html">
+<span>Masuk Sistem</span>
+</a>
+<button aria-label="Buka menu" class="md:hidden p-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Nav Drawer -->
+<div class="hidden md:hidden bg-surface-container-low/95 backdrop-blur-xl px-4 pb-4 pt-2 space-y-2" id="mobile-menu">
+<a class="block px-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-high" href="#fitur">Fitur</a>
+<a class="block px-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-high" href="#modul">Modul</a>
+<a class="block px-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-high" href="#keunggulan">Keunggulan</a>
+<a class="block px-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-high" href="#panduan">Panduan</a>
+<a class="block px-3 py-2 rounded-lg font-label-lg text-label-lg bg-secondary-container/20 text-secondary hover:bg-secondary-container/40" href="login.html">Masuk Sistem</a>
+</div>
+</header>
+<main class="pt-16">
+<!-- 2) Hero Section -->
+<section class="relative overflow-hidden nebula-glow pt-12 pb-16 lg:pt-20 lg:pb-24">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+<!-- Left Column -->
+<div class="lg:col-span-6 space-y-6">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-container/50 border border-secondary/30">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-secondary tracking-wider">ARSIP TERKENDALI · TANPA SERVER BERBAYAR</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile sm:font-headline-lg sm:text-headline-lg lg:text-5xl lg:leading-tight font-bold text-on-surface">
+              Satu Pusat Kendali <br class="hidden sm:block"/>
+<span class="bg-gradient-to-r from-secondary-container via-secondary to-primary bg-clip-text text-transparent">
+                Surat &amp; Arsip Fisik
+              </span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+              Platform manajemen persuratan dan arsip pengadaan UMKM v2.0 yang dirancang untuk kecepatan audit, penomoran otomatis, serta verifikasi keaslian dokumen berbasis QR Code tanpa biaya server bulanan.
+            </p>
+<div class="flex flex-wrap items-center gap-4 pt-2">
+<a class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-secondary-container text-on-secondary font-label-lg text-label-lg font-bold shadow-lg shadow-secondary-container/25 hover:bg-secondary transition-all active:scale-95" href="login.html">
+<span>Masuk ke Sistem →</span>
+</a>
+<a class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border border-secondary/40 text-secondary font-label-lg text-label-lg hover:bg-primary-container/40 transition-all" href="#modul">
+<span>▶ Lihat Alur Kerja</span>
+</a>
+</div>
+<div class="flex flex-wrap items-center gap-6 pt-4 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-base">verified_user</span>
+<span>Enkripsi Sesi Lokal</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-container text-base">qr_code_2</span>
+<span>Validasi QR Publik</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-base">bolt</span>
+<span>Siap Pakai 25 Template</span>
+</div>
+</div>
+</div>
+<!-- Right Column -->
+<div class="lg:col-span-6">
+<div class="glass-card rounded-xl p-5 sm:p-6 relative overflow-hidden">
+<div class="flex items-center justify-between pb-4 border-b border-outline-variant/40">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container/70 border border-secondary/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-container">folder_managed</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Panel Kontrol Arsip</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">e-Arsip / e-SURAT UMKM v2.0</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-tertiary-container/60 border border-tertiary/40 text-tertiary font-label-sm text-label-sm">
+                  Sistem Aktif
+                </span>
+</div>
+<!-- Preview Image -->
+<div class="mt-4 rounded-xl overflow-hidden border border-outline-variant/30 relative">
+<img class="w-full h-52 sm:h-60 object-cover" alt="Dashboard e-Arsip" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJzjn5hBqARxXJGA2x4p5ctWPIMHKiZZvHqMrbZX4ruPGdAZSQ-zOJ3vobaIVtKMzksTyRfYXpZRVtfl7zlI98A2aR7UugVYIvlXNILkQUplZiWE-cvCoFWP8Bz49ch6dZjMahuk3AnSd52hVdfQTdRNUSyMbMHusQMpt3GPYsyCuB92TXV0wTSIYEv_3g3PDtRBqXua99_glUsqoiGxxMoTv9k4QpoImdAXUph14K"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/90 via-transparent to-transparent flex items-end p-4">
+<div class="flex items-center justify-between w-full">
+<div>
+<p class="font-label-md text-label-md text-secondary">Nomor Register Terakhir</p>
+<p class="font-headline-sm text-headline-sm text-on-surface">042/SPK-UMKM/XII/2026</p>
+</div>
+<div class="px-3 py-1.5 rounded-lg bg-surface-container-low/90 border border-secondary/40 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary-container text-sm">qr_code_scanner</span>
+<span class="font-label-sm text-label-sm text-on-surface">Terverifikasi</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Mini Metrics -->
+<div class="grid grid-cols-3 gap-3 mt-4">
+<div class="rounded-lg bg-surface-container/80 border border-outline-variant/30 p-3">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Surat Masuk</p>
+<p class="font-headline-sm text-headline-sm text-on-surface mt-1">128</p>
+</div>
+<div class="rounded-lg bg-surface-container/80 border border-outline-variant/30 p-3">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Surat Keluar</p>
+<p class="font-headline-sm text-headline-sm text-secondary-container mt-1">314</p>
+</div>
+<div class="rounded-lg bg-surface-container/80 border border-outline-variant/30 p-3">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Kontrak Aktif</p>
+<p class="font-headline-sm text-headline-sm text-tertiary mt-1">36</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3) 4 KPI Cards -->
+<section class="py-10 lg:py-14" id="fitur">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+<div class="glass-card rounded-xl p-5 flex flex-col justify-between">
+<div class="flex items-start justify-between gap-3">
+<div class="w-11 h-11 rounded-xl bg-primary-container/60 border border-secondary/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-container">format_list_numbered</span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container/15 border border-secondary-container/30 text-secondary font-label-sm text-label-sm">Otomatis</span>
+</div>
+<div class="mt-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Penomoran Global 001-999</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Urutan nomor surat terpusat bebas duplikasi lintas divisi.</p>
+</div>
+</div>
+<div class="glass-card rounded-xl p-5 flex flex-col justify-between">
+<div class="flex items-start justify-between gap-3">
+<div class="w-11 h-11 rounded-xl bg-primary-container/60 border border-primary/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">description</span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-container/40 border border-primary/30 text-primary font-label-sm text-label-sm">Standar</span>
+</div>
+<div class="mt-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">25 Jenis Surat Pengadaan</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Template resmi mulai dari SPK, BAST, hingga surat penawaran.</p>
+</div>
+</div>
+<div class="glass-card rounded-xl p-5 flex flex-col justify-between">
+<div class="flex items-start justify-between gap-3">
+<div class="w-11 h-11 rounded-xl bg-tertiary-container/50 border border-tertiary/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">qr_code_scanner</span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-tertiary-container/40 border border-tertiary/30 text-tertiary font-label-sm text-label-sm">Publik</span>
+</div>
+<div class="mt-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Verifikasi QR Publik</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Pindai kode QR pada dokumen cetak untuk cek keaslian instan.</p>
+</div>
+</div>
+<div class="glass-card rounded-xl p-5 flex flex-col justify-between">
+<div class="flex items-start justify-between gap-3">
+<div class="w-11 h-11 rounded-xl bg-primary-container/60 border border-secondary/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">timer</span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label-sm text-label-sm">Keamanan</span>
+</div>
+<div class="mt-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Auto-Logout 15 Menit</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Proteksi sesi otomatis saat perangkat tidak aktif digunakan.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4) 4 Core Modules -->
+<section class="py-12 lg:py-20" id="modul">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="max-w-2xl mb-10">
+<span class="font-label-md text-label-md text-secondary-container uppercase tracking-wider">Modul Inti Sistem</span>
+<h2 class="font-headline-md text-headline-md sm:font-headline-lg sm:text-headline-lg text-on-surface mt-2">
+            Empat Pilar Pengelolaan Dokumen UMKM
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-3">
+            Dirancang khusus untuk alur kerja pengadaan barang dan jasa agar setiap berkas tercatat rapi dari masuk hingga arsip permanen.
+          </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="glass-card rounded-xl p-6 flex flex-col justify-between">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-container/70 border border-secondary/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary-container">move_to_inbox</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Surat Masuk &amp; Disposisi</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+                  Catat surat masuk beserta lampiran digital, teruskan disposisi ke tim terkait, dan pantau status tindak lanjut secara real-time.
+                </p>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/30 flex items-center justify-between">
+<span class="font-label-md text-label-md text-secondary">Pelacakan Disposisi</span>
+<span class="material-symbols-outlined text-on-surface-variant text-lg">arrow_forward</span>
+</div>
+</div>
+<div class="glass-card rounded-xl p-6 flex flex-col justify-between">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-container/70 border border-secondary/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary-container">outbox</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Surat Keluar &amp; QR Code</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+                  Terbitkan surat keluar dengan nomor register otomatis 001-999 dan sematkan QR Code verifikasi keaslian pada setiap lembar cetak.
+                </p>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/30 flex items-center justify-between">
+<span class="font-label-md text-label-md text-secondary">Validasi Instan</span>
+<span class="material-symbols-outlined text-on-surface-variant text-lg">arrow_forward</span>
+</div>
+</div>
+<div class="glass-card rounded-xl p-6 flex flex-col justify-between">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-container/70 border border-primary/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">assignment_turned_in</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Kontrak &amp; Berita Acara</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+                  Kelola dokumen SPK, kontrak pengadaan, BAST, dan berita acara pemeriksaan dengan pengingat masa berlaku kontrak.
+                </p>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/30 flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary">Kepatuhan Pengadaan</span>
+<span class="material-symbols-outlined text-on-surface-variant text-lg">arrow_forward</span>
+</div>
+</div>
+<div class="glass-card rounded-xl p-6 flex flex-col justify-between">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container/50 border border-tertiary/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary">folder_special</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Arsip Surat Penting</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+                  Indeks lokasi map fisik dan salinan digital untuk dokumen legalitas, akta, pajak, dan arsip audit tahunan UMKM.
+                </p>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/30 flex items-center justify-between">
+<span class="font-label-md text-label-md text-tertiary">Siap Audit Kapan Saja</span>
+<span class="material-symbols-outlined text-on-surface-variant text-lg">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-12 lg:py-16 bg-surface-container-low" id="keunggulan">
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<h2 class="font-headline-md text-headline-md sm:font-headline-lg sm:text-headline-lg text-on-surface mb-4">
+Siap Menertibkan Arsip Perusahaan?
+</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 max-w-2xl mx-auto">
+Masuk menggunakan akun resmi yang telah didaftarkan oleh Super Admin untuk mulai mengelola surat dan arsip dengan efisien.
+</p>
+<a class="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-secondary-container text-on-secondary font-label-lg text-label-lg font-bold shadow-lg shadow-secondary-container/25 hover:bg-secondary transition-all active:scale-95" href="login.html">
+<span>Masuk ke Sistem Sekarang →</span>
+</a>
+</div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/40 pt-12 pb-8" id="panduan">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-outline-variant/30">
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-primary-container/60 border border-secondary/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">hexagon</span>
+</div>
+<div>
+<p class="font-headline-sm text-headline-sm font-bold text-on-surface leading-none">e-Arsip</p>
+<p class="font-label-sm text-label-sm text-secondary mt-0.5">UMKM v2.0</p>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Solusi persuratan dan arsip fisik terkendali untuk operasional pengadaan UMKM yang cepat, akurat, dan bebas biaya server.
+          </p>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-on-surface mb-4">Modul Utama</h4>
+<ul class="space-y-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<li><a class="hover:text-secondary transition-colors" href="#modul">Surat Masuk &amp; Disposisi</a></li>
+<li><a class="hover:text-secondary transition-colors" href="#modul">Surat Keluar &amp; QR Code</a></li>
+<li><a class="hover:text-secondary transition-colors" href="#modul">Kontrak &amp; Berita Acara</a></li>
+<li><a class="hover:text-secondary transition-colors" href="#modul">Arsip Surat Penting</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-on-surface mb-4">Sumber Daya</h4>
+<ul class="space-y-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<li><a class="hover:text-secondary transition-colors" href="#fitur">Panduan Pengguna</a></li>
+<li><a class="hover:text-secondary transition-colors" href="#fitur">25 Template Pengadaan</a></li>
+<li><a class="hover:text-secondary transition-colors" href="#fitur">Verifikasi QR Publik</a></li>
+<li><a class="hover:text-secondary transition-colors" href="login.html">Login ke Sistem</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-on-surface mb-4">Dukungan Sistem</h4>
+<ul class="space-y-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-container text-base">mail</span>
+<span>admin@earsip-umkm.id</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-container text-base">schedule</span>
+<span>Senin - Jumat, 08.00 - 17.00 WIB</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-base">shield_lock</span>
+<span>Auto-Logout 15 Menit Aktif</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-body-sm text-body-sm text-on-surface-variant">
+<p>© 2026 e-Arsip / e-SURAT UMKM v2.0. Seluruh hak cipta dilindungi.</p>
+<p>Sistem Persuratan &amp; Arsip Pengadaan Terkendali</p>
+</div>
+</div>
+</footer>
+
+<script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+  </script>
+</body>
+</html>
