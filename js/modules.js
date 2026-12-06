@@ -1273,8 +1273,7 @@ const Pengaturan = {
       // TODO: Load pengguna detail
       UI.toast('Load detail pengguna belum diimplementasikan', 'info');
     }
-  }
-};
+  },
 
   confirmDeletePengguna(id) {
     UI.confirm('Hapus Pengguna', 'Yakin ingin menghapus pengguna ini?', async () => {
